@@ -1,0 +1,179 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-jakarta), var(--font-arabic), ui-sans-serif, system-ui, sans-serif;
+  --font-arabic: var(--font-arabic), var(--font-jakarta), sans-serif;
+  --color-app: #eef0f3;
+  --color-ink: #121212;
+  --color-brand: #1ed760;
+  --color-brand-dark: #17b34e;
+}
+
+html,
+body {
+  background: #eef0f3;
+  color: #121212;
+}
+
+body {
+  font-family: var(--font-jakarta), var(--font-arabic), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-arabic {
+  font-family: var(--font-arabic), var(--font-jakarta), sans-serif;
+}
+
+::selection {
+  background: #1ed760;
+  color: #121212;
+}
+
+/* ---------- vinyl ---------- */
+.vinyl {
+  background:
+    radial-gradient(circle at 50% 50%, transparent 0 17%, rgba(255, 255, 255, 0.06) 17.5% 18%, transparent 18.5%),
+    repeating-radial-gradient(circle at 50% 50%, #171717 0 2px, #232323 2px 4px);
+  box-shadow:
+    0 24px 48px -16px rgba(18, 18, 18, 0.45),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  animation: spin 9s linear infinite;
+  animation-play-state: paused;
+  will-change: transform;
+}
+.vinyl.playing {
+  animation-play-state: running;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- equalizer ---------- */
+.eq {
+  display: flex;
+  align-items: flex-end;
+  gap: 2.5px;
+  height: 14px;
+}
+.eq span {
+  width: 3px;
+  height: 100%;
+  border-radius: 2px;
+  background: #1ed760;
+  transform-origin: bottom;
+  transform: scaleY(0.3);
+  animation: eq-bounce 0.9s ease-in-out infinite;
+  animation-play-state: paused;
+}
+.eq.playing span {
+  animation-play-state: running;
+}
+.eq span:nth-child(2) {
+  animation-duration: 0.7s;
+  animation-delay: 0.12s;
+}
+.eq span:nth-child(3) {
+  animation-duration: 1.1s;
+  animation-delay: 0.24s;
+}
+.eq span:nth-child(4) {
+  animation-duration: 0.8s;
+  animation-delay: 0.05s;
+}
+@keyframes eq-bounce {
+  0%,
+  100% {
+    transform: scaleY(0.25);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+/* ---------- range inputs (progress / volume) ---------- */
+input[type="range"].seek,
+input[type="range"].vol {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 5px;
+  border-radius: 999px;
+  outline: none;
+  cursor: pointer;
+}
+input[type="range"].seek::-webkit-slider-thumb,
+input[type="range"].vol::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: none;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
+  transition: transform 0.15s ease;
+}
+input[type="range"].seek::-webkit-slider-thumb:hover,
+input[type="range"].vol::-webkit-slider-thumb:hover {
+  transform: scale(1.25);
+}
+input[type="range"].seek::-moz-range-thumb,
+input[type="range"].vol::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: none;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
+}
+
+/* ---------- entrance (transform/opacity only) ---------- */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.rise {
+  animation: rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.toast-in {
+  animation: toast-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vinyl,
+  .eq span,
+  .rise,
+  .toast-in {
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
